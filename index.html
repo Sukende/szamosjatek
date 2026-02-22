@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Számkitaláló Játék</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #1e1e2f;
+            color: white;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎯 Számkitaláló Játék</h1>
+
+    <p>Válassz nehézséget:</p>
+    <select id="nehezseg">
+        <option value="10">Könnyű (1-10)</option>
+        <option value="50">Közepes (1-50)</option>
+        <option value="100">Nehéz (1-100)</option>
+    </select>
+
+    <br>
+
+    <button onclick="ujJatek()">Új játék</button>
+
+    <p id="uzenet"></p>
+
+    <input type="number" id="tipp" placeholder="Írd be a tipped">
+    <button onclick="ellenorzes()">Tipp</button>
+
+    <p id="eredmeny"></p>
+    <p id="proba"></p>
+</div>
+
+<script>
+    let gondoltSzam;
+    let probalkozas = 0;
+
+    function ujJatek() {
+        const max = document.getElementById("nehezseg").value;
+        gondoltSzam = Math.floor(Math.random() * max) + 1;
+        probalkozas = 0;
+        document.getElementById("uzenet").innerText = "Gondoltam egy számra 1 és " + max + " között!";
+        document.getElementById("eredmeny").innerText = "";
+        document.getElementById("proba").innerText = "";
+    }
+
+    function ellenorzes() {
+        const tipp = Number(document.getElementById("tipp").value);
+        probalkozas++;
+
+        if (tipp < gondoltSzam) {
+            document.getElementById("eredmeny").innerText = "Nagyobbra gondoltam!";
+        } else if (tipp > gondoltSzam) {
+            document.getElementById("eredmeny").innerText = "Kisebbre gondoltam!";
+        } else {
+            document.getElementById("eredmeny").innerText = "🎉 Gratulálok! Eltaláltad!";
+            document.getElementById("proba").innerText = "Próbálkozások száma: " + probalkozas;
+        }
+    }
+</script>
+
+</body>
+</html>
